@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pentateuco | Los Cinco Rollos</title>
+    <style>
+        /* Paleta de colores y variables */
+        :root {
+            --primario: #1A365D; /* Azul oscuro elegante */
+            --secundario: #D69E2E; /* Dorado/Bronce */
+            --fondo: #F7FAFC;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #2D3748;
+            --texto-claro: #4A5568;
+        }
+
+        /* Reset básico y tipografía moderna */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.7;
+        }
+
+        /* Barra de navegación flotante */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primario);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .enlaces {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .enlaces a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .enlaces a:hover {
+            color: var(--secundario);
+        }
+
+        /* Sección de Inicio (Hero) */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: linear-gradient(135deg, var(--primario) 0%, #2A4365 100%);
+            color: var(--blanco);
+        }
+
+        #inicio h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        #inicio h1 span {
+            color: var(--secundario);
+        }
+
+        #inicio p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-empezar {
+            padding: 1rem 2rem;
+            background-color: var(--secundario);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-empezar:hover {
+            background-color: #B7791F;
+            transform: translateY(-3px);
+        }
+
+        /* Secciones de cada libro */
+        .seccion-libro {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Alternar colores de fondo para diferenciar secciones */
+        .seccion-libro:nth-child(odd) {
+            background-color: var(--blanco);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Marca de agua decorativa de fondo (El número del libro) */
+        .numero-fondo {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 1;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .contenido-libro {
+            max-width: 600px;
+        }
+
+        .contenido-libro h2 {
+            font-size: 3.5rem;
+            color: var(--primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: var(--secundario);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .contenido-libro p {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Adaptabilidad para móviles */
+        @media (max-width: 768px) {
+            .enlaces { display: none; } /* Ocultar menú en móviles por simplicidad */
+            #inicio h1 { font-size: 3rem; }
+            .contenido-libro h2 { font-size: 2.5rem; }
+            .numero-fondo { font-size: 50vw; right: -10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio" class="logo">La Torá</a>
+        <div class="enlaces">
+            <a href="#genesis">Génesis</a>
+            <a href="#exodo">Éxodo</a>
+            <a href="#levitico">Levítico</a>
+            <a href="#numeros">Números</a>
+            <a href="#deuteronomio">Deuteronomio</a>
+        </div>
+    </nav>
+
+    <!-- Sección Introductoria -->
+    <section id="inicio">
+        <h1>El <span>Pentateuco</span></h1>
+        <p>Del griego "cinco rollos", conforman los primeros cinco libros de la Biblia. Atribuidos tradicionalmente a Moisés, son el fundamento histórico, moral y teológico de la fe judeocristiana.</p>
+        <a href="#genesis" class="btn-empezar">Comenzar la lectura</a>
+    </section>
+
+    <!-- Libro 1: Génesis -->
+    <section id="genesis" class="seccion-libro">
+        <div class="numero-fondo">1</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                <h2>Génesis</h2>
+                <span class="subtitulo">Bereshit | El libro de los orígenes</span>
+                <p>El Génesis marca el principio de todo. Narra la majestuosa creación del universo, la formación de la humanidad y la entrada del pecado al mundo.</p>
+                <p>En su segunda mitad, la historia se enfoca en los pactos de Dios con los patriarcas: la fe de Abraham, la descendencia de Isaac, las luchas de Jacob y la providencial historia de José que lleva al pueblo de Israel hacia Egipto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 2: Éxodo -->
+    <section id="exodo" class="seccion-libro">
+        <div class="numero-fondo">2</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                <h2>Éxodo</h2>
+                <span class="subtitulo">Shemot | La redención y liberación</span>
+                <p>El libro relata el nacimiento de una nación. Tras siglos de esclavitud en Egipto, Dios levanta a Moisés para desafiar al Faraón y liberar a su pueblo a través de maravillas y las diez plagas.</p>
+                <p>Culmina con el dramático cruce del Mar Rojo, la entrega de los Diez Mandamientos en el Monte Sinaí y las instrucciones detalladas para la construcción del Tabernáculo, el lugar donde habitaba la presencia divina.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 3: Levítico -->
+    <section id="levitico" class="seccion-libro">
+        <div class="numero-fondo">3</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                <h2>Levítico</h2>
+                <span class="subtitulo">Vayikra | El manual de santidad</span>
+                <p>Mientras Éxodo termina con la construcción del Tabernáculo, Levítico explica cómo adorar dentro de él. Es el manual para los sacerdotes (tribu de Leví) y para el pueblo.</p>
+                <p>Detalla el sistema de sacrificios, las leyes de pureza ritual, la dieta permitida y el calendario de las fiestas sagradas. Su mensaje central es claro: "Santos seréis, porque santo soy yo, el Señor vuestro Dios".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 4: Números -->
+    <section id="numeros" class="seccion-libro">
+        <div class="numero-fondo">4</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                <h2>Números</h2>
+                <span class="subtitulo">Bamidbar | La travesía en el desierto</span>
+                <p>Recibe su nombre por los censos (conteo) que se hacen del pueblo de Israel. Sin embargo, su nombre hebreo "En el desierto" describe mejor su contenido.</p>
+                <p>Narra la transición entre la generación que salió de Egipto y la que finalmente entrará a la Tierra Prometida. Es una crónica de las quejas y la rebelión del pueblo, lo que resultó en un castigo de 40 años vagando por la península del Sinaí.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 5: Deuteronomio -->
+    <section id="deuteronomio" class="seccion-libro">
+        <div class="numero-fondo">5</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                <h2>Deuteronomio</h2>
+                <span class="subtitulo">Devarim | La segunda ley</span>
+                <p>Al borde del río Jordán, a punto de entrar a la tierra prometida, Moisés reúne a la nueva generación para darles sus discursos de despedida.</p>
+                <p>El libro recapitula (da una "segunda ley") la historia de Israel y los mandamientos del Sinaí. Es un llamado apasionado a la fidelidad, advirtiendo sobre las consecuencias de la desobediencia y recordando que el amor a Dios debe estar por encima de todo.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
