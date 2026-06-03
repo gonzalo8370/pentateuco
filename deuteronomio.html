@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deuteronómio</title>
+    <style>
+        /* Paleta de colores y variables */
+        :root {
+            --primario: #1A365D; /* Azul oscuro elegante */
+            --secundario: #D69E2E; /* Dorado/Bronce */
+            --fondo: #F7FAFC;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #2D3748;
+            --texto-claro: #4A5568;
+        }
+
+        /* Reset básico y tipografía moderna */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.7;
+        }
+
+        /* Barra de navegación flotante */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primario);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .enlaces {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .enlaces a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .enlaces a:hover {
+            color: var(--secundario);
+        }
+
+        /* Sección de Inicio (Hero) */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(deute1.jpg);
+            background-position: center;
+            color: var(--blanco);
+        }
+
+        
+
+        .im {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(spanish-bible-anniversary-hands-umnews-2019-3500.jpg);
+            background-position: center;
+            color: var(--blanco);
+        }
+        
+        #inicio h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        #inicio h1 span {
+            color: var(--secundario);
+        }
+
+        #inicio p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-empezar {
+            padding: 1rem 2rem;
+            background-color: var(--secundario);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-empezar:hover {
+            background-color: #B7791F;
+            transform: translateY(-3px);
+        }
+
+        /* Secciones de cada libro */
+        .seccion-libro {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Alternar colores de fondo para diferenciar secciones */
+        .seccion-libro:nth-child(odd) {
+            background-color: var(--blanco);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Marca de agua decorativa de fondo (El número del libro) */
+        .numero-fondo {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 1;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .contenido-libro {
+            max-width: 600px;
+        }
+
+        .contenido-libro h2 {
+            font-size: 3.5rem;
+            color: var(--primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: var(--secundario);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .contenido-libro p {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Adaptabilidad para móviles */
+        @media (max-width: 768px) {
+            .enlaces { display: none; } /* Ocultar menú en móviles por simplicidad */
+            #inicio h1 { font-size: 3rem; }
+            .contenido-libro h2 { font-size: 2.5rem; }
+            .numero-fondo { font-size: 50vw; right: -10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio" class="logo">La Torá</a>
+        <div class="enlaces">
+            <a href="#genesis">Génesis</a>
+            <a href="#exodo">Éxodo</a>
+            <a href="#levitico">Levítico</a>
+            <a href="#numeros">Números</a>
+            <a href="#deuteronomio">Deuteronomio</a>
+        </div>
+    </nav>
+
+    <!-- Sección Introductoria -->
+    <section id="inicio">
+        <h1><span>Deuteronómio</span></h1>
+        <p>El nombre es tomado de las primeras palabras: אֵלֶה הַדְבָרִים 'elleh haddebarîm «estas son las palabras». El nombre de Deuteronomio es la transliteración a las lenguas modernas del griego δευτερονόμον que significa «segunda ley». Esta última debe su origen a una errada interpretación de la expresión hebrea: mišhēh hattōrāh hazzôt (Dt 17,18); en lugar de traducir: «una copia de esta ley»; la versión de los LXX ha traducido:«esta segunda ley» (τὸ δευτερονόμιον τοῦτο).</p>
+        <a href="#genesis" class="btn-empezar">Comenzar la lectura</a>
+    </section>
+
+    <!-- Libro 1: Génesis -->
+    <section id="genesis" class="seccion-libro">
+        <div class="numero-fondo">1</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo"> Elleh Haddebarî | Estas son las palabras</span>
+                <p>El último libro del pentateuco cierra una obra, pero a la vez abre otra. Al culminar con la muerte de Moises, actúa como punto final del periodo en el cual Dios ha dado a conocer su ley al pueblo y a partir de allí, del libro de Josué en adelante, se desarrollará la historia desde el punto de vista literario han de vivir aplicándola. La inclusión de este libro en el pentateuco tiene que ver con agrupar en una sola obra todo lo dicho por Dios a Moisés y todo lo que Moisés dijo al pueblo.  <br><br>
+El Deuteronomio es presentado como palabras dichas por Moisés a todo Israel, antes de entrar en esa tierra, indicándoles la manera de comportarse, indicándoles la manera de comportarse en ella para tener una vida feliz.
+</p>
+                
+               
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(deute2.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    <!-- Libro 2: Éxodo -->
+    <section id="exodo" class="seccion-libro">
+        <div class="numero-fondo">2</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+        
+                <span class="subtitulo">Estructura</span>
+                <p>• 1, 1-4 43 Primer discurso de Moisés <br><br>
+La primera parte del discurso es histórica, en cuanto que relata de forma sucinta los acontecimientos más importantes que acaecieron a los israelitas en su peregrinar por el desierto, desde la salida del monte Horeb hasta llegar al sitio en que se preparaban para atravesar el río Jordán y entrar a la tierra prometida.  <br>
+En la segunda parte del discurso, Moisés exhorta vehemente al pueblo a la observancia de la ley que les va a dar, subrayando especialmente la prohibición de hacer imágenes y de darles culto. Luego viene un viraje hacia el futuro después de que los israelitas entren a la tierra prometida y vivan en ella muchos años, se va a pervertir su corazón, harán lo que es malo a los ojos del señor y el los expulsará de esa tierra.<br><br>
+• 4,44-11,32 Segundo discurso de Moisés <br>
+En los capítulos introductorios al código deuteronómico (capítulos 5 a 11), dos textos llaman particularmente la atención. El primero es el «decálogo»: 5,6-21. El segundo, la maravillosa proclamación del mandamiento de amar a Yahveh como único Señor: 6,4-9.  
+</p>
+                
+            </div>
+        </div>
+    </section>
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(deute3.jpg);
+            background-position: center;">
+        
+    </div>
+
+
+    <!-- Libro 3: Levítico -->
+    <section id="levitico" class="seccion-libro">
+        <div class="numero-fondo">3</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo"></span>
+                <p>• 12-26 El código deuteronómico<br>
+El «código» deuteronómico debió formarse a través de un largo proceso: existieron primero leyes particulares sobre diversos temas, que luego se recogieron en pequeñas colecciones, hasta llegar al conjunto que actualmente tenemos. Aquí encontramos una colección heterogénea de leyes sobre diversos temas.<br><br>
+• 27,1 -28,68 Celebración y sanción de la Alianza
+En el cap. 27, el énfasis está puesto más en el crimen (lista de crímenes, lo que no debe hacer el pueblo de Israel) que en el castigo. Al castigo se alude sólo con la frase general: «maldito aquel que...». En cambió, en el cap. 28, como veremos se describe con lujo de detalle las maldiciones y castigos a las que se verá expuesto Israel por desoír la voz del Señor su Dios y des cuidar la observancia de sus mandamientos.  Después viene una solemne declaración de las bendiciones y maldiciones que esperan a Israel, según que ponga en práctica o ignore esos mandamientos del Señor (capítulo 28).<br><br>
+• 28,69 -30,20 Último discurso de Moisés 
+Significado fundamental del tercer discurso de Moisés: «Éstas son las palabras de la alianza que el Señor mandó a Moisés concluir con los israelitas en el país de Moab». Se trata de la conclusión de una alianza, teniendo en cuenta que solamente aquí, en el Deuteronomio, se habla de una alianza concluida por Dios con los israelitas en el país de Moab, como complemento de la alianza del Sinaí.
+
+</p>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(deute4.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    
+
+    <!-- Libro 4: Números -->
+    <section id="numeros" class="seccion-libro">
+        <div class="numero-fondo">4</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo"></span>
+               
+                <p>• 31-34 Últimas disposiciones y muerte de Moisés<br>
+El Cántico de Moisés: La estructura básica de este poema corresponde al género literario de «querella por la ruptura de una alianza». La querella por la ruptura de la alianza sigue la estructura de los tratados de alianza: historia de los beneficios que el rey ha hecho a sus vasallos, el crimen por transgresión de las estipulaciones de la alianza, invocación de los testigos de la alianza, castigo basado en las maldiciones de la alianza. Luego la querella se vuelve contra los pueblos que iban a ser instrumentos del castigo divino para Israel; Dios los juzgará y los castigará. De esa forma, la querella contra Israel se transforma en un oráculo de salvación.
+Ya en el capítulo 32, vv. 48-52 se había comenzado a anunciar la muerte de Moisés. Aquí, después de sus oráculos de bendición en favor de las doce tribus de Israel, se narra su muerte.
+.</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 5: Deuteronomio 
+    <section id="deuteronomio" class="seccion-libro">
+        <div class="numero-fondo">5</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Devarim | La segunda ley</span>
+                <p>Al borde del río Jordán, a punto de entrar a la tierra prometida, Moisés reúne a la nueva generación para darles sus discursos de despedida.</p>
+                <p>El libro recapitula (da una "segunda ley") la historia de Israel y los mandamientos del Sinaí. Es un llamado apasionado a la fidelidad, advirtiendo sobre las consecuencias de la desobediencia y recordando que el amor a Dios debe estar por encima de todo.</p>
+                
+                 -->
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

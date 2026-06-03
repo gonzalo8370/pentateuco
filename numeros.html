@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Génesis</title>
+    <style>
+        /* Paleta de colores y variables */
+        :root {
+            --primario: #1A365D; /* Azul oscuro elegante */
+            --secundario: #D69E2E; /* Dorado/Bronce */
+            --fondo: #F7FAFC;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #2D3748;
+            --texto-claro: #4A5568;
+        }
+
+        /* Reset básico y tipografía moderna */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.7;
+        }
+
+        /* Barra de navegación flotante */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primario);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .enlaces {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .enlaces a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .enlaces a:hover {
+            color: var(--secundario);
+        }
+
+        /* Sección de Inicio (Hero) */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(numeros1.jpg);
+            background-position: center;
+            color: var(--blanco);
+        }
+
+        
+
+        .im {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(spanish-bible-anniversary-hands-umnews-2019-3500.jpg);
+            background-position: center;
+            color: var(--blanco);
+        }
+        
+        #inicio h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        #inicio h1 span {
+            color: var(--secundario);
+        }
+
+        #inicio p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-empezar {
+            padding: 1rem 2rem;
+            background-color: var(--secundario);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-empezar:hover {
+            background-color: #B7791F;
+            transform: translateY(-3px);
+        }
+
+        /* Secciones de cada libro */
+        .seccion-libro {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Alternar colores de fondo para diferenciar secciones */
+        .seccion-libro:nth-child(odd) {
+            background-color: var(--blanco);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Marca de agua decorativa de fondo (El número del libro) */
+        .numero-fondo {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 1;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .contenido-libro {
+            max-width: 600px;
+        }
+
+        .contenido-libro h2 {
+            font-size: 3.5rem;
+            color: var(--primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: var(--secundario);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .contenido-libro p {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Adaptabilidad para móviles */
+        @media (max-width: 768px) {
+            .enlaces { display: none; } /* Ocultar menú en móviles por simplicidad */
+            #inicio h1 { font-size: 3rem; }
+            .contenido-libro h2 { font-size: 2.5rem; }
+            .numero-fondo { font-size: 50vw; right: -10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio" class="logo">La Torá</a>
+        <div class="enlaces">
+            <a href="#genesis">Génesis</a>
+            <a href="#exodo">Éxodo</a>
+            <a href="#levitico">Levítico</a>
+            <a href="#numeros">Números</a>
+            <a href="#deuteronomio">Deuteronomio</a>
+        </div>
+    </nav>
+
+    <!-- Sección Introductoria -->
+    <section id="inicio">
+        <h1><span>Números</span></h1>
+        <p>A este libro se le llama «Números» por la referencia a los dos censos que contiene y por la minuciosidad aritmética que ofrece en cuestiones relacionadas con el culto, la tradición judía, según su costumbre, lo llaman בְּמִדְבַּר «Bamidbar» (En el desierto), pues es una de las primeras palabras con las que comienza el relato. El desierto es el marco geográfico y también teológico, en el que se llevan a cabo todas las acciones. </p>
+        <a href="#genesis" class="btn-empezar">Comenzar la lectura</a>
+    </section>
+
+    <!-- Libro 1: Génesis -->
+    <section id="genesis" class="seccion-libro">
+        <div class="numero-fondo">1</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Bamidbar | En el desierto</span>
+                <p>El título de este libro no es muy atractivo. A pocas personas les interesan los números, y menos si son censos de pueblos nómadas de hace siglos. Este libro hablará a tu corazón solo si te identificas Jornada en el desierto en la que experimentó el amor y la elección con el pueblo caminante hacia Dios. Israel recordará siempre su de Dios, pues fue ahí donde aprendió a depender de su providencia cariñosa manifestada con la nube, el maná y la misteriosa serpiente de bronce. Dios está en tu camino: aprende a descubrirlo. <br><br>
+Orígenes lo reconocía: «Al leer los evangelios, las cartas o los salmos, todo el mundo los acoge con gozo y se adhiere gustosamente a ellos; se alegra de descubrir en ellos algún remedio a sus enfermedades. Pero si se ponen a leer el libro de los Números, y especialmente los pasajes que tenemos entre manos (c. 33), muchos creerán que todo es inútil y que no remedia en nada sus debilidades ni sirve para la salvación de su alma; los rechazarán y prescindirán inmediatamente de ellos como de alimento pesado e indigesto».
+</p>
+           
+               
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(numeros2.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    <!-- Libro 2: Éxodo -->
+    <section id="exodo" class="seccion-libro">
+        <div class="numero-fondo">2</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+        
+                <span class="subtitulo">Contexto del libro</span>
+                <p>
+El pueblo sigue en el desierto: sale del Sinaí (1–10) y se acerca a la tierra prometida después de un largo rodeo (21,10–33,49). A lo largo del peregrinaje va enriqueciendo su caudal de leyes o disposiciones. <br><br>
+El autor sacerdotal (P) ha convertido las andanzas de grupos seminómadas durante varios años en la marcha procesional de todo Israel, perfectamente dividido por tribus y clanes, perfectamente organizado y dispuesto como para un desfile militar o una procesión sacra. Las tribus son «los escuadrones» del Señor, cada una con su banderín o estandarte, que avanzan en rigurosa formación: en el centro, el Arca y la tienda; alrededor, los aaronitas y levitas y las doce tribus, tres por lado. El viaje se realiza en cuarenta etapas (33), a toque de trompeta (10). El término del viaje es tierra sagrada y también es sagrada la organización; los israelitas son peregrinos hacia la tierra de Dios.<br><br>
+En contraste con este movimiento regular, se lee una serie poco trabada de episodios; entre ellos sobresalen el de los exploradores (13s) y el de Balaán (22–24). El primero narra la resistencia del pueblo, que provoca una dilación y un largo rodeo. El segundo, muestra el poder del Señor sobre los poderes ocultos de la magia y la adivinación: el adivino extranjero se ve transformado en profeta de la gloria de Israel. Vemos a Moisés en su tarea de jefe y legislador, en sus debilidades y desánimos, en su gran intercesión a favor del pueblo.
+</p>
+                
+            </div>
+        </div>
+    </section>
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(descargar.webp);
+            background-position: center;">
+        
+    </div>
+
+
+    <!-- Libro 3: Levítico -->
+    <section id="levitico" class="seccion-libro">
+        <div class="numero-fondo">3</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Estructura literaria</span>
+                <p>• 
+                    ESQUEMA<br>
+1, 1-10, 10. Organización de los israelitas en el Sinaí antes de su partida <br>
+10 ,11- 21, 35. Marcha de los israelitas desde el Sinaí hasta las estepas de Moab.<br>
+ 22, 1- 36, 13. Israel en las estepas de Moab.<br><br>
+
+
+.</p>
+                 <span class="subtitulo">Estructura literaria</span>
+                <p>
+                Período descrito: Los treinta y nueve años de travesía por el desierto después de la liberación de Egipto. <br>
+ Autor inspirado: Desconocido (varios) <br>
+Fecha de redacción:
+Tradiciones orales 950-700 a.C. Recopilación y escritura: 700 a.C. Edición final: 400 a.C.<br>
+Tema: Las bendiciones de Dios exigen de Israel fidelidad y gratitud
+
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(numeros4.jpeg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    
+
+    <!-- Libro 4: Números -->
+    <section id="numeros" class="seccion-libro">
+        <div class="numero-fondo">4</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Temas teológicos</span>
+                <p>Sobre el sobrecogedor escenario del «desierto», imagen de nuestro peregrinar por la tierra, se va desarrollando la relación continua entre Dios y su pueblo Israel (símbolo de todos los pueblos). Dios es el guía de la peregrinación hacia la tierra prometida; a veces, lo hace con intervenciones de una presencia fulgurante; otras, silenciosamente, a través de la mediación de los profetas y hombres sabios que Él se ha escogido de entre el mismo pueblo. <br><br>
+El pueblo no es siempre dócil y fiel. Desobedece, se revela, pierde la meta de su peregrinación, añora otros caminos más fáciles y placenteros. Dios se irrita, reprende, castiga, pero siempre es el Dios que salva.<br><br>
+El libro de los Números nos ha dejado el ideal del «desierto», de las tentaciones y de la lucha, como el lugar privilegiado del encuentro del ser humano con su Dios. Tan gravado quedó en la conciencia colectiva de Israel, que toda reforma posterior será una llamada profética al ideal «desierto».<br><br>
+Es también el «desierto» a donde Jesús se retira antes de iniciar su vida pública para profundizar en su identidad de Hijo de Dios y vencer las tentaciones del maligno. Y serán también los Padres y las Madres del desierto, en la primera gran reforma del cristianismo, los que dejarán ya para toda la historia de la Iglesia la impronta indeleble del «desierto» como camino de conversión y reencuentro con Dios.
+</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 5: Deuteronomio 
+    <section id="deuteronomio" class="seccion-libro">
+        <div class="numero-fondo">5</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Devarim | La segunda ley</span>
+                <p>Al borde del río Jordán, a punto de entrar a la tierra prometida, Moisés reúne a la nueva generación para darles sus discursos de despedida.</p>
+                <p>El libro recapitula (da una "segunda ley") la historia de Israel y los mandamientos del Sinaí. Es un llamado apasionado a la fidelidad, advirtiendo sobre las consecuencias de la desobediencia y recordando que el amor a Dios debe estar por encima de todo.</p>
+                
+                 -->
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

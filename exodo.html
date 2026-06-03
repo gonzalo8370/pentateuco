@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exodo</title>
+    <style>
+        /* Paleta de colores y variables */
+        :root {
+            --primario: #1A365D; /* Azul oscuro elegante */
+            --secundario: #D69E2E; /* Dorado/Bronce */
+            --fondo: #F7FAFC;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #2D3748;
+            --texto-claro: #4A5568;
+        }
+
+        /* Reset básico y tipografía moderna */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.7;
+        }
+
+        /* Barra de navegación flotante */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primario);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .enlaces {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .enlaces a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .enlaces a:hover {
+            color: var(--secundario);
+        }
+
+        /* Sección de Inicio (Hero) */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(exodo4.webp);
+            background-position: center;
+            color: var(--blanco);
+        }
+
+        
+
+        .im {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(spanish-bible-anniversary-hands-umnews-2019-3500.jpg);
+            background-position: center;
+            color: var(--blanco);
+        }
+        
+        #inicio h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        #inicio h1 span {
+            color: var(--secundario);
+        }
+
+        #inicio p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-empezar {
+            padding: 1rem 2rem;
+            background-color: var(--secundario);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-empezar:hover {
+            background-color: #B7791F;
+            transform: translateY(-3px);
+        }
+
+        /* Secciones de cada libro */
+        .seccion-libro {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Alternar colores de fondo para diferenciar secciones */
+        .seccion-libro:nth-child(odd) {
+            background-color: var(--blanco);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Marca de agua decorativa de fondo (El número del libro) */
+        .numero-fondo {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 1;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .contenido-libro {
+            max-width: 600px;
+        }
+
+        .contenido-libro h2 {
+            font-size: 3.5rem;
+            color: var(--primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: var(--secundario);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .contenido-libro p {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Adaptabilidad para móviles */
+        @media (max-width: 768px) {
+            .enlaces { display: none; } /* Ocultar menú en móviles por simplicidad */
+            #inicio h1 { font-size: 3rem; }
+            .contenido-libro h2 { font-size: 2.5rem; }
+            .numero-fondo { font-size: 50vw; right: -10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio" class="logo">La Torá</a>
+        <div class="enlaces">
+            <a href="#genesis">Génesis</a>
+            <a href="#exodo">Éxodo</a>
+            <a href="#levitico">Levítico</a>
+            <a href="#numeros">Números</a>
+            <a href="#deuteronomio">Deuteronomio</a>
+        </div>
+    </nav>
+
+    <!-- Sección Introductoria -->
+    <section id="inicio">
+        <h1><span>Éxodo</span></h1>
+        <p>El nombre se deriva del griego exodos aigyptou, que significa «salida de Egipto». De ahí se tradujo al latín como exodus y al español como «éxodo».</p>
+        <a href="#genesis" class="btn-empezar">Comenzar la lectura</a>
+    </section>
+
+    <!-- Libro 1: Génesis -->
+    <section id="genesis" class="seccion-libro">
+        <div class="numero-fondo">1</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Éxodo | Salida </span>
+                <p>Éxodo significa salida y tiene un doble sentido: el pueblo de Israel sale de Egipto y de la esclavitud a la que estaba sometido. Esta historia fue narrada de padres a hijos mediante tradiciones orales y celebraciones rituales antes de ser escrita. La investigación histórica actual nos ayuda a comprender los hechos relatados en el libro del Éxodo: <br>
+Los israelitas esclavizados en Egipto claman a Dios por su ayuda. El Faraón, asustado por varias plagas que azotaron a Egipto, deja salir a los israelitas, pero después se arrepiente y los persigue para que regresen Dios los protege y el ejército egipcio es destruido en el mar Rojo.<br>
+El Éxodo es la huida de los israelitas dirigidos por Moisés. Lo más probable es que la salida fuera en varias etapas y que no todas las tribus de Israel hayan estado en Egipto.<br>El Éxodo es la huida de los israelitas dirigidos por Moisés. Lo más probable es que la salida fuera en varias etapas y que no todas las tribus de Israel hayan estado en Egipto.<br><br>
+Dios establece en el monte Sinaí una Alianza con las tribus de Israel quienes se comprometen a serle fieles, cumplir su Ley y ofrecerle culto. Esta alianza los une, y empiezan a identificarse como pueblo elegido de Dios.<br>
+Durante su caminar en el desierto, Dios pasa de ser el Dios de cada patriarca a ser el interlocutor de un pueblo en busca de libertad. Después de llegar a Jericó, al sur de la Tierra prometida, se les unieron otras tribus que los habían precedido pacíficamente y que no fueron esclavas.<br>
+Los relatos del Éxodo manifiestan las creencias y leyes que sostienen la fe del pueblo judío y que son fundamento importante de la fe cristiana, Creemos en un Dios liberador, que establece una alianza de amor con nosotros, que nos une a él y a nuestros semejantes: Solo al conocer ésta historia podemos comprender la vida, muerte y resurrección de Jesucristo.<br><br>
+
+</p>
+                
+               
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(exodo3.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    <!-- Libro 2: Éxodo -->
+    <section id="exodo" class="seccion-libro">
+        <div class="numero-fondo">2</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+        
+                <span class="subtitulo">Datos históricos</span>
+                <p> Periodo descrito:  1570 a 1250 a. C. <br>
+Autor: Varios<br>
+Fecha de redacción 
+Tradiciones orales: 950-700 a.C.
+Recopilación y escritura: 700 a.C.<br>
+Edición final: 400 a. C.<br><br>
+Temas: Dios libera a su pueblo de la opresión y lo protege en su peregrinar por el desierto. Narración de la Alianza y el compromiso de fidelidad a la Ley y el culto
+</p>
+                
+            </div>
+        </div>
+    </section>
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(exodo2.jpg);
+            background-position: center;">
+        
+    </div>
+
+
+    <!-- Libro 3: Levítico -->
+    <section id="levitico" class="seccion-libro">
+        <div class="numero-fondo">3</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Estructura literaria</span>
+                <p>1-11. La misión de Moisés <br>
+12-15. La pascua y la salida de Egipto<br>
+15-18. La marcha a través del desierto<br>
+19-20. La Alianza de Sinaí<br>
+20-24. El código de la Alianza<br>
+25-31. Organización del culto<br>
+32-34. Ruptura y renovación de la Alianza<br>
+35-40. Ejecución de las normas cultuales<br>
+</p>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(spanish-bible-anniversary-hands-umnews-2019-3500.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    
+
+    <!-- Libro 4: Números -->
+    <section id="numeros" class="seccion-libro">
+        <div class="numero-fondo">4</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Temas teológicos</span>
+                <p>El tema base es el significado del “nombre divino de Yahvé”. a la pregunta de ¿quién es Yahvé? Se responde que es el Dios que salva, que asiste, que compromete y se compromete y está presente en la historia del pueblo. El tema en común es que los padres salieron de Egipto</p>
+                
+                <br><br>
+El libro del Éxodo es central en toda la Biblia. Contiene las tradiciones fundamentales de los orígenes del pueblo de Israel y la fundación de sus instituciones religiosas culto, sacerdocio, leyes, etc.); es el modelo siempre nuevo de toda liberación de Dios y de todo profetismo en la figura de Moisés; atestigua la formación del pueblo de Dios y lo fortalece en momentos de crisis. 
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 5: Deuteronomio 
+    <section id="deuteronomio" class="seccion-libro">
+        <div class="numero-fondo">5</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Devarim | La segunda ley</span>
+                <p>Al borde del río Jordán, a punto de entrar a la tierra prometida, Moisés reúne a la nueva generación para darles sus discursos de despedida.</p>
+                <p>El libro recapitula (da una "segunda ley") la historia de Israel y los mandamientos del Sinaí. Es un llamado apasionado a la fidelidad, advirtiendo sobre las consecuencias de la desobediencia y recordando que el amor a Dios debe estar por encima de todo.</p>
+                
+                 -->
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

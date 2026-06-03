@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Génesis</title>
+    <style>
+        /* Paleta de colores y variables */
+        :root {
+            --primario: #1A365D; /* Azul oscuro elegante */
+            --secundario: #D69E2E; /* Dorado/Bronce */
+            --fondo: #F7FAFC;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #2D3748;
+            --texto-claro: #4A5568;
+        }
+
+        /* Reset básico y tipografía moderna */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.7;
+        }
+
+        /* Barra de navegación flotante */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primario);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .enlaces {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .enlaces a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .enlaces a:hover {
+            color: var(--secundario);
+        }
+
+        /* Sección de Inicio (Hero) */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(gen.jpg);
+            background-position: center;
+            color: var(--blanco);
+        }
+
+        
+
+        .im {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(gen4.jpg);
+            background-position: center;
+            color: var(--blanco);
+        }
+        
+        #inicio h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        #inicio h1 span {
+            color: var(--secundario);
+        }
+
+        #inicio p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-empezar {
+            padding: 1rem 2rem;
+            background-color: var(--secundario);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-empezar:hover {
+            background-color: #B7791F;
+            transform: translateY(-3px);
+        }
+
+        /* Secciones de cada libro */
+        .seccion-libro {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Alternar colores de fondo para diferenciar secciones */
+        .seccion-libro:nth-child(odd) {
+            background-color: var(--blanco);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Marca de agua decorativa de fondo (El número del libro) */
+        .numero-fondo {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 1;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .contenido-libro {
+            max-width: 600px;
+        }
+
+        .contenido-libro h2 {
+            font-size: 3.5rem;
+            color: var(--primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: var(--secundario);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .contenido-libro p {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Adaptabilidad para móviles */
+        @media (max-width: 768px) {
+            .enlaces { display: none; } /* Ocultar menú en móviles por simplicidad */
+            #inicio h1 { font-size: 3rem; }
+            .contenido-libro h2 { font-size: 2.5rem; }
+            .numero-fondo { font-size: 50vw; right: -10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio" class="logo">La Torá</a>
+        <div class="enlaces">
+            <a href="#genesis">Génesis</a>
+            <a href="#exodo">Éxodo</a>
+            <a href="#levitico">Levítico</a>
+            <a href="#numeros">Números</a>
+            <a href="#deuteronomio">Deuteronomio</a>
+        </div>
+    </nav>
+
+    <!-- Sección Introductoria -->
+    <section id="inicio">
+        <h1>El <span>Génesis</span></h1>
+        <p>El nombre del primer libro del Pentateuco varía según la tradición: en hebreo es
+bereshit («en el principio» o «al comienzo»), mientras que en la versión griega
+(Septuaginta) se tituló Génesis («origen») para precisar su contenido</p>
+        <a href="#genesis" class="btn-empezar">Comenzar la lectura</a>
+    </section>
+
+    <!-- Libro 1: Génesis -->
+    <section id="genesis" class="seccion-libro">
+        <div class="numero-fondo">1</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Bereshit | En el principio</span>
+                <p>El título puede entenderse de dos formas:</p><p>
+Sentido limitado: Refiere a los capítulos 1-11, que narran el origen del cosmos, la
+naturaleza y la humanidad mediante un lenguaje mítico y poético</p>
+                <p>Sentido amplio: Abarca todo el libro (capítulos 1-50), incluyendo la historia de los
+patriarcas y la "novela" de José, funcionando como un preámbulo que fundamenta la
+identidad histórica y religiosa de Israel antes de su esclavitud en Egipto.</p>
+        <p>El Génesis reúne relatos que revelan la naturaleza de Dios y los inicios de su
+relación con la humanidad. Su propósito es demostrar que el plan de Dios es más fuerte
+que el pecado y la debilidad humana. No es un libro de historia, sino una confesión de fe
+articulada con relatos de las cinco tradiciones orales. Se divide en dos grandes partes: <br><br>
+La primera parte, capítulos 1-11, muestra a Dios creador y Señor de todo, Contiene
+las tradiciones más antiguas de la humanidad y las más memorables de la Biblia.
+Presenta dos relatos distintos de la creación, que despliegan la belleza de la naturaleza,
+la bondad en la obra de Dios, y la creación del hombre y la mujer a imagen y semejanza
+de Dios (caps. 1 y 2)<br><br>
+Adán y Eva viven en armonía con Dios. consigo mismos y con todo lo creado, en
+un fascinante jardín. Al pecar, todo cambia, Adán y Eva sienten separación, dolor e
+incluso la muerte (cap. 3). El pecado destruye a la familia, representada por Caín y Abel
+5
+(cap 4). Aniquilación de la humanidad, representada por Noé y el Diluvio (caps 6-9) Se
+generan conflictos entre las naciones, como en la Torre de Babel (cap. 11).<br><br>
+La segunda parte, capítulos 12-50, narra el origen del pueblo de Israel. Explica la
+fe de Abraham, Sara e Isaac y de Jacob, Rebeca y sus familias. El Génesis concluye con
+la historia de José, nieto de Isaac.
+Los israelitas describen su experiencia de Dios con imágenes y símbolos, pues a
+través de estos es cómo podemos acercarnos al misterio de Dios. Por eso es importante
+descubrir su significado profundo, sin despreciar las imágenes simbólicas como si fueran
+infantiles ni interpretarlas al pie de la letra</p>
+                
+               
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(genesis2.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    <!-- Libro 2: Éxodo -->
+    <section id="exodo" class="seccion-libro">
+        <div class="numero-fondo">2</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+        
+                <span class="subtitulo">Datos históricos</span>
+                <p>• Período descrito<br><br>
+• Los primeros 11 capítulos pertenecen a la prehistoria.<br>
+• Los capítulos 12 en adelante describen el tiempo de los patriarcas y matriarcas de
+Israel (1900-1500 a.C.)<br><br>
+• Autor inspirado:
+Desconocido (varios)<br><br>
+• Fecha de redacción<br>
+Tradiciones orales:1050-700 a.C.<br>
+Recopilación y escritura:700 a.C.<br>
+Edición final: 400 a.C.<br><br>
+• Temas<br>
+La creación es buena. El ser humano es libre y responsable. El mal uso de la
+libertad causa el pecado. Pactos Iniciales de Dios con diversos personajes.</p>
+                
+            </div>
+        </div>
+    </section>
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(gen4.jpg);
+            background-position: center;">
+        
+    </div>
+
+
+    <!-- Libro 3: Levítico -->
+    <section id="levitico" class="seccion-libro">
+        <div class="numero-fondo">3</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Estructura literaria</span>
+                <p>• 1-11. Los orígenes del universo y de la humanidad<br>
+• 1-3. La creación del universo y la desobediencia humana<br>
+• 4,1 - 9,17. Desde Adán hasta el Diluvio<br>
+• 9,18 - 11,32. Desde Noé hasta Abraham<br>
+• 12-50. Los orígenes del Pueblo de Dios: La época patriarcal<br>
+• 12,1 - 25,18.  Abraham<br>
+• 25,19 - 37, 2a. Isaac y Jacob<br>
+• 37,2b - 50,26. La historia de José
+.</p>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(genesis3.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    
+
+    <!-- Libro 4: Números -->
+    <section id="numeros" class="seccion-libro">
+        <div class="numero-fondo">4</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Temas teológicos</span>
+                <p>En los capítulos 1-11, basado en la tensión entre la bendición divina y la
+transgresión humana:<br>
+• Bendición Inicial: Dios confía en la pareja humana para administrar el mundo.<br>
+• Ciclo Transgresión-Consecuencia-Bendición.<br>
+• Adán y Eva: Quieren ser como Dios; pierden el Edén, pero reciben la bendición de
+la descendencia (Caín y Abel).<br>
+• Caín: Comete fratricidio; es condenado a ser errante, pero recibe protección divina
+y surge una nueva línea con Set.<br>
+• Diluvio: Ante la maldad y violencia, ocurre el exterminio, pero se establece una
+alianza con Noé.<br>
+• Babel: Tras la dominación imperialista y la confusión de lenguas, sobreviene la
+promesa y bendición a Abraham.</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 5: Deuteronomio 
+    <section id="deuteronomio" class="seccion-libro">
+        <div class="numero-fondo">5</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Devarim | La segunda ley</span>
+                <p>Al borde del río Jordán, a punto de entrar a la tierra prometida, Moisés reúne a la nueva generación para darles sus discursos de despedida.</p>
+                <p>El libro recapitula (da una "segunda ley") la historia de Israel y los mandamientos del Sinaí. Es un llamado apasionado a la fidelidad, advirtiendo sobre las consecuencias de la desobediencia y recordando que el amor a Dios debe estar por encima de todo.</p>
+                
+                 -->
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

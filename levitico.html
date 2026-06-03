@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levítico</title>
+    <style>
+        /* Paleta de colores y variables */
+        :root {
+            --primario: #1A365D; /* Azul oscuro elegante */
+            --secundario: #D69E2E; /* Dorado/Bronce */
+            --fondo: #F7FAFC;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #2D3748;
+            --texto-claro: #4A5568;
+        }
+
+        /* Reset básico y tipografía moderna */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.7;
+        }
+
+        /* Barra de navegación flotante */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primario);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .enlaces {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .enlaces a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .enlaces a:hover {
+            color: var(--secundario);
+        }
+
+        /* Sección de Inicio (Hero) */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(levitico1.webp);
+            background-position: center;
+            color: var(--blanco);
+        }
+
+        
+
+        .im {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(levitico1.webp);
+            background-position: center;
+            color: var(--blanco);
+        }
+        
+        #inicio h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        #inicio h1 span {
+            color: var(--secundario);
+        }
+
+        #inicio p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            color: #E2E8F0;
+            margin-bottom: 2rem;
+        }
+
+        .btn-empezar {
+            padding: 1rem 2rem;
+            background-color: var(--secundario);
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-empezar:hover {
+            background-color: #B7791F;
+            transform: translateY(-3px);
+        }
+
+        /* Secciones de cada libro */
+        .seccion-libro {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Alternar colores de fondo para diferenciar secciones */
+        .seccion-libro:nth-child(odd) {
+            background-color: var(--blanco);
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Marca de agua decorativa de fondo (El número del libro) */
+        .numero-fondo {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 1;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .contenido-libro {
+            max-width: 600px;
+        }
+
+        .contenido-libro h2 {
+            font-size: 3.5rem;
+            color: var(--primario);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: var(--secundario);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .contenido-libro p {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Adaptabilidad para móviles */
+        @media (max-width: 768px) {
+            .enlaces { display: none; } /* Ocultar menú en móviles por simplicidad */
+            #inicio h1 { font-size: 3rem; }
+            .contenido-libro h2 { font-size: 2.5rem; }
+            .numero-fondo { font-size: 50vw; right: -10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio" class="logo">La Torá</a>
+        <div class="enlaces">
+            <a href="#genesis">Génesis</a>
+            <a href="#exodo">Éxodo</a>
+            <a href="#levitico">Levítico</a>
+            <a href="#numeros">Números</a>
+            <a href="#deuteronomio">Deuteronomio</a>
+        </div>
+    </nav>
+
+    <!-- Sección Introductoria -->
+    <section id="inicio">
+        <h1> <span>Levítico</span></h1>
+        <p>Levítico es uno de los libros más importantes del Antiguo Testamento. Su nombre viene de la tribu de Leví, encargada del servicio sacerdotal en Israel. Este libro reúne leyes, normas y rituales que ayudaban al pueblo a vivir su relación con Dios de manera auténtica.
+       
+        </p>
+        <a href="#genesis" class="btn-empezar">Comenzar la lectura</a>
+    </section>
+
+    <!-- Libro 1: Génesis -->
+    <section id="genesis" class="seccion-libro">
+        <div class="numero-fondo">1</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Levítico</span>
+                <p>Tradicionalmente se atribuye a Moisés y sitúa sus enseñanzas durante el tiempo del éxodo en el desierto, frente al monte Sinaí. Aunque muchas tradiciones ubican su origen en el siglo XIII a.C., el libro fue redactado y organizado durante varios siglos, alcanzando su edición final alrededor del 400 a.C., después del exilio en Babilonia</p>
+                
+        <p>
+                El Levítico busca enseñar al pueblo el significado de la santidad y cómo vivir en comunión con Dios. Para Israel, la fe no era algo separado de la vida diaria: la religión, la convivencia social y las decisiones cotidianas estaban completamente unidas.
+            
+            <br>
+            Uno de los temas centrales del Levítico es la pureza. Esta no solo tenía que ver con normas rituales o higiene, sino también con la manera de vivir.
+            <br><br> Los sacrificios eran ofrendas dedicadas a Dios. La palabra “sacrificio” significa “consagrar algo a Dios”. Más allá de entregar animales u objetos, el verdadero sentido era ofrecer la propia vida y el corazón a Dios.
+                </p>
+                
+               
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(levitico2.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    <!-- Libro 2: Éxodo -->
+    <section id="exodo" class="seccion-libro">
+        <div class="numero-fondo">2</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+        
+                <span class="subtitulo">Datos</span>
+                <p>Tradicionalmente atribuido a Moisés y desarrollado por la tradición sacerdotal.
+<br><br>
+Fecha
+Origen tradicional: siglo XIII a.C.<br>
+Redacción final: alrededor del 400 a.C.<br>
+Tema principal:<br>
+La santidad de Dios y la manera en que el pueblo participa de ella mediante leyes, rituales, sacrificios y una vida moral fiel a Dios.
+                
+                </p>
+                
+            </div>
+        </div>
+    </section>
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(levitico4.jpg);
+            background-position: center;">
+        
+    </div>
+
+
+    <!-- Libro 3: Levítico -->
+    <section id="levitico" class="seccion-libro">
+        <div class="numero-fondo">3</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+                
+                <span class="subtitulo">Estructura literaria</span>
+                <p>El Levítico está compuesto por 27 capítulos, organizados en diferentes temas principales:<br><br>
+<br>
+Rituales de los sacrificios (capítulos 1–7)<br>
+Consagración de los sacerdotes (capítulos 8–10)<br>
+Leyes sobre pureza e impureza (capítulos 11–15)<br>
+Ley de santidad (capítulos 16–26)<br>
+Apéndice final (capítulo 27)<br><br>
+Esta estructura facilita comprender las enseñanzas y localizar los distintos temas relacionados con la vida religiosa y comunitaria de Israel.
+.</p>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <div class="img" style="height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background-image:  linear-gradient(to bottom, rgba(21, 31, 46, 0.7), rgba(21, 31, 46, 0.7)), url(levitico3.jpg);
+            background-position: center;">
+        
+    </div>
+
+    
+    
+    
+
+    <!-- Libro 4: Números -->
+    <section id="numeros" class="seccion-libro">
+        <div class="numero-fondo">4</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Temas teológicos</span>
+                <p>El Levítico ayudaba al pueblo a aprender:
+<br><br>
+Cómo rezar y adorar a Dios.<br>
+Cómo vivir haciendo el bien.<br>
+Cómo convivir en paz con los demás.<br>
+Cómo ser un pueblo santo y cercano a Dios.<br>
+En este libro, la fe no solo era ir al templo, sino también vivir con amor, respeto y obediencia.</p>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Libro 5: Deuteronomio 
+    <section id="deuteronomio" class="seccion-libro">
+        <div class="numero-fondo">5</div>
+        <div class="contenedor">
+            <div class="contenido-libro">
+               
+                <span class="subtitulo">Devarim | La segunda ley</span>
+                <p>Al borde del río Jordán, a punto de entrar a la tierra prometida, Moisés reúne a la nueva generación para darles sus discursos de despedida.</p>
+                <p>El libro recapitula (da una "segunda ley") la historia de Israel y los mandamientos del Sinaí. Es un llamado apasionado a la fidelidad, advirtiendo sobre las consecuencias de la desobediencia y recordando que el amor a Dios debe estar por encima de todo.</p>
+                
+                 -->
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
